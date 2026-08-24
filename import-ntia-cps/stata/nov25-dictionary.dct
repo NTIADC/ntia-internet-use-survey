@@ -475,19 +475,19 @@ infix dictionary {
 	byte henohm9 1147-1148
 	byte henohm10 1149-1150
 	byte heprinoh 1151-1152
-	byte hrloprce 1153-1154
-	byte hetradtv 1155-1156
-	byte heprevtv 1157-1158
-	byte puelgflg 1159-1160
-	byte hxlaptop 1161-1162
-	byte hxdesktp 1163-1164
-	byte hxtablet 1165-1166
-	byte hxmphone 1167-1168
-	byte hxwearab 1169-1170
-	byte hxtvbox 1171-1172
-	byte hxdevqua 1173-1174
-	byte hxinhome 1175-1176
-	int hxinwork 1177-1179
+	int hrloprce 1153-1155
+	byte hetradtv 1156-1157
+	byte heprevtv 1158-1159
+	byte puelgflg 1160-1161
+	byte hxlaptop 1162-1163
+	byte hxdesktp 1164-1165
+	byte hxtablet 1166-1167
+	byte hxmphone 1168-1169
+	byte hxwearab 1170-1171
+	byte hxtvbox 1172-1173
+	byte hxdevqua 1174-1175
+	byte hxinhome 1176-1177
+	byte hxinwork 1178-1179
 	byte hxinschl 1180-1181
 	byte hxincafe 1182-1183
 	byte hxintrav 1184-1185
