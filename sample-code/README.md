@@ -2,9 +2,17 @@
 
 *Example scripts that replicate estimates reported in NTIA publications*
 
-To assist new data users and provide transparency into our estimation process, NTIA posts code that can be used to reproduce the calculations that appear in many [Data Central Blog](https://ntia.gov/data/blogs) posts. While most are currently written in Stata, more R scripts will appear here over time. To see how estimates are produced for use in [NTIA Data Explorer](https://www.ntia.gov/data/explorer), see the [`create-ntia-tables`](https://github.com/NTIADC/ntia-internet-use-survey/tree/main/create-ntia-tables) tool.
+To assist new data users and provide transparency into our estimation process, NTIA posts code that can be used to reproduce the calculations that appear in many [Data Central Blog](https://ntia.gov/data/blogs) posts. We also provide walk-through guides to performing analysis with NTIA Internet Use Survey datasets. While most are currently written in Stata, more R scripts will appear here over time. To see how estimates are produced for use in [NTIA Data Explorer](https://www.ntia.gov/data/explorer), see the [`create-ntia-tables`](https://github.com/NTIADC/ntia-internet-use-survey/tree/main/create-ntia-tables) tool.
 
 As detailed in the [**tech-docs**](https://github.com/NTIADC/ntia-internet-use-survey/tree/main/tech-docs) section of this repository, the NTIA Internet Use Survey uses complex survey design techniques. Further, while some questions are asked about each individual in a household, other data are collected at the household level, and still other questions are only asked of subsets of the full sample. Care should be taken to ensure appropriate universe selection, weighting, and variance estimation methods are employed. To help accomplish this, and as demonstrated in sample code, NTIA staff make extensive use of Stata's `svy` commands, as well as the R `survey` package available from CRAN.
+
+## Walk-Through Guides
+
+| Title | Stata Version | R Version | Date Posted |
+|-------|---------------|-----------|-------------|
+| [2025 NTIA Internet Use Survey: Getting Started](2025-getting-started/) | [HTML](2025-getting-started/2025-getting-started-stata.html) \| [Markdown](2025-getting-started/2025-getting-started-stata.md) | [HTML](2025-getting-started/2025-getting-started-r.html) \| [Markdown](2025-getting-started/2025-getting-started-r.Rmd) | 12/08/2026 | 
+
+## Blog Post Code
 
 | Script                                                                                                                                                                                                                                       | Blog Post                                                                                                                                                                                                                                                                    | Software |
 |-------------------------------|----------------------------|-------------|

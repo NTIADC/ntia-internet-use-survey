@@ -1,0 +1,120 @@
+---
+title: "2025 NTIA Internet Use Survey: Getting Started"
+author: "National Telecommunications and Information Administration"
+date: "2026-12-8"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE)
+```
+
+## Introduction
+
+The NTIA Internet Use Survey includes questions about computer and Internet use by households as a whole as well as individuals within sampled households. As a result, it is possible to calculate estimates for either households or individuals (see [tech-docs/README.md](https://github.com/NTIADC/ntia-internet-use-survey/blob/main/tech-docs/README.md) for details). For this demonstration, we will be producing some basic estimates at the individual level. Before getting started, ensure you have a recent version of [R](https://www.r-project.org/) installed as well as the [`survey`](https://cran.r-project.org/package=survey) package. We also have [another version of this walk-through](2025-getting-started-stata.html) written for [Stata](https://www.stata.com/).
+
+Before getting started, obtain the RDS versions of the NTIA Internet Use Survey datasets you'd like to use from [NTIA's dataset downlod page](https://ntia.gov/page/download-ntia-internet-use-survey-datasets). To follow this guide, you will need the RDS-format datasets for 2017, 2019, 2021, 2023, and 2025, as well as the CSV version of the file called "ntia-analyze-table". We will assume that all needed datasets are stored in your current working directory.
+
+## Internet Use in 2025
+
+How widespread was Internet use in 2025? To find out, let's load the `survey` package, recode the variables for Internet use at various locations into an overall indicator (see Attachment 7 of [the Census Bureau's technical document](https://github.com/NTIADC/ntia-internet-use-survey/blob/main/tech-docs/november-2025-techdocs.pdf) for a full variable listing), and perform weighted calculations that account for the survey design when estimating variance:
+
+```{r internetIn2025}
+library(survey)
+nov25 <- readRDS("nov25-cps.rds") # Datasets should be in current working directory
+# Create a variable for overall Internet use by combining the combining the locations asked about in the survey.
+# We exclude observations for persons under the age of 3 (prtage < 3) and those who are active duty military (prpertyp == 3) as they are not in the sample.
+nov25 <- within(nov25, {
+		internetUser <- ifelse(prtage >= 3 & prpertyp != 3, as.integer(peinhome == 1 | peinwork == 1 | peinschl == 1 | peincafe == 1 | peintrav == 1 | peinlico == 1 | peinelho == 1 | peinothr == 1), NA)
+})
+# Create a survey design object using the survey package.
+nov25.per <- svrepdesign(weights = ~pwsswgt, repweights = "pewgt[1-9]", type = "successive-difference", mse = T, data = subset(nov25, prtage >= 3 & prpertyp != 3))
+# Use the survey package's functions to calculate the proportion and total number of Internet users in 2025.
+svymean(~internetUser, nov25.per)
+svytotal(~internetUser, nov25.per)
+```
+
+The data show that **`r round(svymean(~internetUser, nov25.per)[1] * 100, 0)` percent** of Americans ages 3 and older used the Internet in 2025, which corresponds to approximately **`r round(svytotal(~internetUser, nov25.per)[1] / 1e6, 0)` million people**. Note that the coding of internetUser was conditional on each observation belonging to a person who is at least three years old (as recorded in variable `prtage`) and is not currently an active duty member of the military (represented by a `prpertyp` value of 3). The Census Bureau only gathers computer and Internet use data for civilians who are at least 3 years old.
+
+An important feature of the `survey` package is its ability to create survey design objects that contain not only the dataset being analyzed but the appropriate weighting and variance estimation details as well. Specifically, the `svrepdesign()` function creates a survey design object for data that make use of replicate weights for variance estimation, as is the case for the NTIA Internet Use Survey and its parent data collection, the Current Population Survey (see [documentation](https://github.com/NTIADC/ntia-internet-use-survey/tree/main/tech-docs#accurately-estimating-variance) for more details). Because we are performing person-level analysis, we specify the standard weighting variable used for estimating persons (`pwsswgt`), the corresponding set of replicate weights (`pewgt1` through `pewgt160`), and the subset of observations that represent age 3+ civilians.
+
+One the survey design object has been specified, we can use estimation functions from the `survey` package without needing to re-specify all the details each time, instead simply passing the survey design object as one of the parameters.
+
+## Internet Use Over Time
+
+The NTIA Internet Use Survey has been fielded 18 times over the past three decades, so a particular strength of this data collection is in its lengthy time series. While data users may well find themselves needing to repeat calculations across multiple datasets, NTIA also makes available a [CSV file](https://ntia.gov/sites/default/files/data_central_downloads/datasets/ntia-analyze-table.csv) containing thousands of estimates for dozens of metrics that NTIA has tracked over time, including for different populations of interest and broken out by state and various demographics. This file is known as the [Analyze Table](https://ntia.gov/sites/default/files/data_central_downloads/datasets/ntia-analyze-table.csv) and can be found on the [dataset downlod page](https://ntia.gov/page/download-ntia-internet-use-survey-datasets). The main purpose of the Analyze Table is to provide all the estimates used by [NTIA's Data Explorer tool](https://www.ntia.gov/data/explorer), but it can also serve as a useful shortcut if you're interested in estimates that NTIA has already calculated.
+
+For example, we can use the Analyze Table to quickly see how Internet use has grown since the late 1990s:
+
+```{r internetOverTime}
+analyzeTable <- read.csv("ntia-analyze-table.csv")
+# Take a subset of the Analyze Table that just contains Internet use estimates for the full 3+ universe at the national level.
+internetUseOverTime <- analyzeTable[analyzeTable$variable == "internetUser" & analyzeTable$universe == "isPerson", c("dataset", "usProp", "usPropSE")]
+print(internetUseOverTime, row.names = F)
+plot(as.Date(sub(" ", "-1-", internetUseOverTime$dataset), "%b-%d-%Y"), internetUseOverTime$usProp * 100, type = "b", main = "Internet Use in the US, Percent of Age 3+ Persons, 1998–2025", xlab = NA, ylab = NA)
+polygon(c(as.Date(sub(" ", "-1-", internetUseOverTime$dataset), "%b-%d-%Y"), rev(as.Date(sub(" ", "-1-", internetUseOverTime$dataset), "%b-%d-%Y"))), c((internetUseOverTime$usProp + (internetUseOverTime$usPropSE * 1.96)) * 100, rev((internetUseOverTime$usProp - (internetUseOverTime$usPropSE * 1.96)) * 100)), col="pink", density = 25)
+```
+
+There are hundreds of rows and columns in the Analyze Table, so we narrowed the data frame to just the relevant subset: rows where the variable name is "internetUser" and the universe of interest is "isPerson" (which indicates the estimate is for all age 3+ civilian persons), and only the columns named `dataset` (the month and year of the survey), `usProp` (the estimated proportion for the entire United States), and `usPropSE` (the standard error of that estimate). We then plotted the output on a chart with pink shading showing the 95% confidence interval. Internet use grew from **`r round(internetUseOverTime$usProp[1] * 100, 0)` percent** of Americans in `r strsplit(internetUseOverTime$dataset[1], " ")[[1]][2]` to **`r round(internetUseOverTime[nrow(internetUseOverTime), "usProp"] * 100, 0)` percent** in `r strsplit(internetUseOverTime[nrow(internetUseOverTime), "dataset"], " ")[[1]][2]`. Note that, thanks to the NTIA Internet Use Survey's large sample size, margins of error are quite small at the national level. For example, at the 95% confidence level, we expect Internet use in 2025 to be within +/-`r round(internetUseOverTime[nrow(internetUseOverTime), "usPropSE"] * 196, 1)` percentage points of the survey estimate. Variance does increase when looking at subsets of the total population, such as individual states or demographic groups, so we always advise watching the error terms.
+
+## Fixed and Mobile Internet Services
+
+Clicking around the [Data Explorer](https://www.ntia.gov/data/explorer) tool shows just how extensive the Analyze Table is, but even that only scratches the surface of what's possible using the full NTIA Internet Use Survey datasets. For example, we gather data on what types of Internet access services are used in households, including mobile data plans, wired technologies like cable, fiber, and DSL, satellite Internet services, and (as of 2025) fixed wireless services. One of many potentially interesting uses of these data is to look at what proportion of Americans live in households that have both mobile and fixed Internet services, broken out by income. To observe this over time, we add datasets going back to 2017, code new variables in each dataset indicating presence of both fixed and mobile services in the household and consolidating the income ranges specified in `hefaminc`, and then calculate the estimates in each dataset and record them in a data frame of results:
+
+```{r fixedPlusMobile}
+nov17 <- readRDS("nov17-cps.rds")
+nov19 <- readRDS("nov19-cps.rds")
+nov21 <- readRDS("nov21-cps.rds")
+nov23 <- readRDS("nov23-cps.rds")
+
+# Function to create income and ISP status variables for each dataset.
+addIncomeAndISPStatus <- function(df) {
+	# income recode is the same across 2017-2025 datasets, and ISP Status only changes in 2023 (removed dial-up option) and 2025 (added fixed wireless)
+	df <- within(df, {
+		income <- ifelse(hefaminc != -1, cut(hefaminc, breaks = c(-Inf, 7, 11, 13, 14, Inf), labels = c("< $25K", "$25K-49,999", "$50K-74,999", "$75K-99,999", "$100K +")), NA)
+		if (hryear4[1] >= 2017 & hryear4[1] <= 2021) {
+			fixedAndMobile <- ifelse(prtage >= 3 & prpertyp != 3, as.integer(hemobdat == 1 & (hehomte1 == 1 | hehomte2 == 1 | hehomte4 == 1)), NA)
+		} else if (hryear4[1] == 2023) {
+			fixedAndMobile <- ifelse(prtage >= 3 & prpertyp != 3, as.integer(hemobdat == 1 & (hehomte1 == 1 | hehomte2 == 1 | hehomte3 == 1)), NA)
+		} else if (hryear4[1] == 2025) {
+			fixedAndMobile <- ifelse(prtage >= 3 & prpertyp != 3, as.integer(hemobdat == 1 & (hehomte1 == 1 | hehomte2 == 1 | hehomte3 == 1 | hehomte4 == 1)), NA)
+		}
+	})
+	return(df)
+}
+
+nov17 <- addIncomeAndISPStatus(nov17)
+nov19 <- addIncomeAndISPStatus(nov19)
+nov21 <- addIncomeAndISPStatus(nov21)
+nov23 <- addIncomeAndISPStatus(nov23)
+nov25 <- addIncomeAndISPStatus(nov25) # Could also call transform() to add variables to existing survey design object, but for simplicity we'll just re-make it
+# Create the survey design objects.
+nov17.per <- svrepdesign(weights = ~pwsswgt, repweights = "pewgt[1-9]", type = "successive-difference", mse = T, data = subset(nov17, prtage >= 3 & prpertyp != 3))
+nov19.per <- svrepdesign(weights = ~pwsswgt, repweights = "pewgt[1-9]", type = "successive-difference", mse = T, data = subset(nov19, prtage >= 3 & prpertyp != 3))
+nov21.per <- svrepdesign(weights = ~pwsswgt, repweights = "pewgt[1-9]", type = "successive-difference", mse = T, data = subset(nov21, prtage >= 3 & prpertyp != 3))
+nov23.per <- svrepdesign(weights = ~pwsswgt, repweights = "pewgt[1-9]", type = "successive-difference", mse = T, data = subset(nov23, prtage >= 3 & prpertyp != 3))
+nov25.per <- svrepdesign(weights = ~pwsswgt, repweights = "pewgt[1-9]", type = "successive-difference", mse = T, data = subset(nov25, prtage >= 3 & prpertyp != 3))
+# Iterate through each survey design object to calculate the proportion of persons in households with both fixed and mobile Internet services, broken out by income, and combine the results into a single data frame.
+ispStatusIncome <- lapply(list(nov17.per, nov19.per, nov21.per, nov23.per, nov25.per), function(x) data.frame(dataset = paste(month.abb[x$variables$hrmonth[1]], x$variables$hryear4[1]), svyby(~fixedAndMobile, ~income, x, FUN = svymean, keep.names = F)))
+ispStatusIncome <- do.call(rbind, ispStatusIncome)
+# Show the national proportions of persons in households with both fixed and mobile Internet services for 2017 and 2025.
+svymean(~fixedAndMobile, nov25.per)
+svymean(~fixedAndMobile, nov17.per)
+print(ispStatusIncome, row.names = F)
+# Prepare the graph of fixed + mobile by income over time.
+ispStatusIncome$date <- as.Date(sub(" ", "-1-", ispStatusIncome$dataset), "%b-%d-%Y")
+incomeLabels <- c("<$25K", "$25K-49,999", "$50K-74,999", "$75K-99,999", "$100K+")
+incomeCols <- palette.colors(6, "Okabe-Ito")[2:6]
+plot(ispStatusIncome$date, ispStatusIncome$fixedAndMobile * 100, type = "n", ylim = c(20, 90), main = "Fixed + Mobile Internet in Household by Family Income\nPercent of Age 3+ Persons, 2017–2025", xlab = NA, ylab = NA)
+for (i in 1:5) {
+  d <- ispStatusIncome[ispStatusIncome$income == i, ]
+  polygon(c(d$date, rev(d$date)), c(d$fixedAndMobile + d$se * 1.96, rev(d$fixedAndMobile - d$se * 1.96)) * 100, col = adjustcolor(incomeCols[i], alpha.f = 0.25), border = NA)
+  lines(d$date, d$fixedAndMobile * 100, type = "b", col = incomeCols[i], pch = i, lwd = 2)
+}
+legend("bottomright", legend = incomeLabels, title = "Income",
+       col = incomeCols, pch = 1:5, lty = 1, lwd = 2, bty = "n")
+```
+
+Overall, **`r round(svymean(~fixedAndMobile, nov25.per)[1] * 100, 0)` percent** of the population lived in a household with both fixed and mobile Internet services in 2025--a **`r round((svymean(~fixedAndMobile, nov25.per)[1] - svymean(~fixedAndMobile, nov17.per)[1]) * 100, 0)` percentage point** increase since 2017. Throughout this period, those in higher-income households were more likely to have more types of services, though the gap has been narrowing.
+
+We will continue posting more sample code on [the NTIA Internet Use Survey's GitHub repository](https://github.com/NTIADC/ntia-internet-use-survey), including future walk-throughs focused on household-level data, as well as the online activities questions (which are individual-level but only went to a randomly-selected Internet user in each household, necessitating the use of special weights). In the meantime, please don't hesitate to email [data@ntia.gov](mailto:data@ntia.gov) with any questions.

@@ -1,0 +1,541 @@
+<head>
+<style>
+html { font-size: 100%; overflow-y: scroll; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+
+body{
+color:#444;
+font-family:Georgia, Palatino, 'Palatino Linotype', Times, 'Times New Roman', serif;
+font-size:12px;
+line-height:1.5em;
+padding:1em;
+margin:auto;
+max-width:60em;
+background:#fefefe;
+}
+
+a{ color: #0645ad; text-decoration:none;}
+a:visited{ color: #0b0080; }
+a:hover{ color: #06e; }
+a:active{ color:#faa700; }
+a:focus{ outline: thin dotted; }
+a:hover, a:active{ outline: 0; }
+
+::-moz-selection{background:rgba(255,255,0,0.3);color:#000}
+::selection{background:rgba(255,255,0,0.3);color:#000}
+
+a::-moz-selection{background:rgba(255,255,0,0.3);color:#0645ad}
+a::selection{background:rgba(255,255,0,0.3);color:#0645ad}
+
+p{
+margin:1em 0;
+}
+
+img{
+max-width:100%;
+}
+
+h1,h2,h3,h4,h5,h6{
+font-weight:normal;
+color:#111;
+line-height:1em;
+}
+h4,h5,h6{ font-weight: bold; }
+h1{ font-size:2.5em; }
+h2{ font-size:2em; }
+h3{ font-size:1.5em; }
+h4{ font-size:1.2em; }
+h5{ font-size:1em; }
+h6{ font-size:0.9em; }
+
+blockquote{
+color:#666666;
+margin:0;
+padding-left: 3em;
+border-left: 0.5em #EEE solid;
+}
+hr { display: block; height: 2px; border: 0; border-top: 1px solid #aaa;border-bottom: 1px solid #eee; margin: 1em 0; padding: 0; }
+pre, code, kbd, samp { font-family: "Courier New", Courier, monospace, sans-serif; text-align: left; color: #555; }
+pre {padding: 0.1em 0.5em 0.3em 0.7em; border-left: 8px solid #ccc; margin: 1.7em 0 1.7em 0.3em; overflow: auto; width: 93%; }
+b, strong { font-weight: bold; }
+
+dfn { font-style: italic; }
+
+ins { background: #ff9; color: #000; text-decoration: none; }
+
+mark { background: #ff0; color: #000; font-style: italic; font-weight: bold; }
+
+sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+sup { top: -0.5em; }
+sub { bottom: -0.25em; }
+
+ul, ol { margin: 1em 0; padding: 0 0 0 2em; }
+li p:last-child { margin:0 }
+dd { margin: 0 0 0 2em; }
+
+img { border: 0; -ms-interpolation-mode: bicubic; vertical-align: middle; }
+
+table { border-collapse: collapse; border-spacing: 0; border-right-style:0}
+
+caption {
+	padding: 0 0 5px 0;
+	width: 700px;	 
+	font: italic 11px "Trebuchet MS", Verdana, Arial, Helvetica, sans-serif;
+	text-align: right;
+}
+
+th {
+	font: bold 11px "Trebuchet MS", Verdana, Arial, Helvetica, sans-serif;
+	color: #4f6b72;
+	border-bottom: 1px solid #C1DAD7;
+	border-top: 1px solid #C1DAD7;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	text-align: left;
+	padding: 6px 6px 6px 12px;
+	background: #CAE8EA url(images/bg_header.jpg) no-repeat;
+}
+
+th.nobg {
+	border-top: 0;
+	background: none;
+}
+
+td {
+	border-bottom: 1px solid #C1DAD7;
+	background: #fff;
+	padding: 6px 6px 6px 12px;
+	color: #4f6b72;
+}
+
+
+td.alt {
+	background: #F5FAFA;
+	color: #797268;
+}
+
+th.spec {
+	border-left: 1px solid #C1DAD7;
+	border-top: 0;
+	background: #fff url(images/bullet1.gif) no-repeat;
+	font: bold 10px "Trebuchet MS", Verdana, Arial, Helvetica, sans-serif;
+}
+
+th.specalt {
+	border-left: 1px solid #C1DAD7;
+	border-top: 0;
+	background: #f5fafa url(images/bullet2.gif) no-repeat;
+	font: bold 10px "Trebuchet MS", Verdana, Arial, Helvetica, sans-serif;
+	color: #797268;
+}
+
+@media only screen and (min-width: 480px) {
+body{font-size:14px;}
+}
+
+@media only screen and (min-width: 768px) {
+body{font-size:16px;}
+}
+
+@media print {
+  * { background: transparent !important; color: black !important; filter:none !important; -ms-filter: none !important; }
+  body{font-size:12pt; max-width:100%;}
+  a, a:visited { text-decoration: underline; }
+  hr { height: 1px; border:0; border-bottom:1px solid black; }
+  a[href]:after { content: " (" attr(href) ")"; }
+  abbr[title]:after { content: " (" attr(title) ")"; }
+  .ir a:after, a[href^="javascript:"]:after, a[href^="#"]:after { content: ""; }
+  pre, blockquote { border: 1px solid #999; padding-right: 1em; page-break-inside: avoid; }
+  tr, img { page-break-inside: avoid; }
+  img { max-width: 100% !important; }
+  @page :left { margin: 15mm 20mm 15mm 10mm; }
+  @page :right { margin: 15mm 10mm 15mm 20mm; }
+  p, h2, h3 { orphans: 3; widows: 3; }
+  h2, h3 { page-break-after: avoid; }
+}
+
+  pre code .stcmd { font-weight: bold; color: #000; white-space: pre-wrap; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var cmd  = /^(\.(\s|$)|\s*\d+\.\s(?!\s*\|))/;  // ". cmd" or "  2.  cmd" (not list rows "  1. |")
+  var cont = /^&gt; /;                           // wrapped continuation of a long command
+  document.querySelectorAll("pre > code").forEach(function (block) {
+    var prevCmd = false;
+    block.innerHTML = block.innerHTML.split("\n").map(function (line) {
+      var isCmd = cmd.test(line) || (prevCmd && cont.test(line));
+      prevCmd = isCmd;
+      return isCmd ? '<span class="stcmd">' + line + "</span>" : line;
+    }).join("\n");
+  });
+});
+</script>
+</head>
+<h1><a href="#2025-ntia-internet-use-survey-getting-started" id="2025-ntia-internet-use-survey-getting-started">2025 NTIA Internet Use Survey: Getting Started</a></h1>
+<p>National Telecommunications and Information Administration 2026-12-8</p>
+<h2><a href="#introduction" id="introduction">Introduction</a></h2>
+<p>The NTIA Internet Use Survey includes questions about computer and Internet use by households as a whole as well as individuals within sampled households. As a result, it is possible to calculate estimates for either households or individuals (see <a href="https://github.com/NTIADC/ntia-internet-use-survey/blob/main/tech-docs/README.md">tech-docs/README.md</a> for details). For this demonstration, we will be producing some basic estimates at the individual level. Before getting started, ensure you have a recent version of <a href="https://www.stata.com/">Stata</a> installed. We also have <a href="2025-getting-started-r.html">another version of this walk-through</a> written for <a href="https://www.r-project.org/">R</a>.</p>
+<p>Before getting started, obtain the DTA versions of the NTIA Internet Use Survey datasets you&rsquo;d like to use from <a href="https://ntia.gov/page/download-ntia-internet-use-survey-datasets">NTIA&rsquo;s dataset downlod page</a>. To follow this guide, you will need the DTA-format datasets for 2017, 2019, 2021, 2023, and 2025, as well as the file called &ldquo;ntia-analyze-table.&rdquo; We will assume that all needed datasets are stored in your current working directory.</p>
+<h2><a href="#internet-use-in-2025" id="internet-use-in-2025">Internet Use in 2025</a></h2>
+<p>How widespread was Internet use in 2025? To find out, let&rsquo;s recode the variables for Internet use at various locations into an overall indicator (see Attachment 7 of <a href="https://github.com/NTIADC/ntia-internet-use-survey/blob/main/tech-docs/november-2025-techdocs.pdf">the Census Bureau&rsquo;s technical document</a> for a full variable listing), and use the built-in <code>svy</code> commands to perform weighted calculations that account for the survey design when estimating variance:</p>
+<pre><code>. frame create nov25
+
+. frame nov25 {
+.         use nov25-cps
+(November 2025 CPS w/ Computer and Internet Use Supplement)
+.         // Create a variable for overall Internet use by combining the combining the locations asked about in the survey.
+.         // We exclude observations for persons under the age of 3 (prtage &lt; 3) and those who are active duty military (prpertyp == 3) as they are not in the sample.
+.         generate internetUser = (peinhome == 1 | peinwork == 1 | peinschl == 1 | peincafe == 1 | peintrav == 1 | peinlico == 1 | peinelho == 1 | peinothr == 1) if prtage &gt;= 3 &amp; prpertyp != 3
+(33,981 missing values generated)
+.         frame put if prtage &gt;= 3 &amp; prpertyp != 3, into(nov25Per) // Create a new frame containing just the 3+ civilian population.
+. }
+
+. frame nov25Per {
+.         svyset [iw=pwsswgt], sdrweight(pewgt1-pewgt160) vce(sdr) mse // Set survey design for the frame.
+
+Importance weights: pwsswgt
+               VCE: sdr
+               MSE: on
+       SDR weights: pewgt1 .. pewgt160
+        Subpop. df: off
+       Single unit: missing
+          Strata 1: &lt;one&gt;
+   Sampling unit 1: &lt;observations&gt;
+             FPC 1: &lt;zero&gt;
+.         // Use svy-prefixed commands to calculate the proportion and total number of Internet users in 2025.
+.         svy, double: mean internetUser
+(running mean on estimation sample)
+
+SDR replications (160): .........10.........20.........30.........40.........50.........60.........70.........80.........90.........100.........110.........120.........130.........140.........150.........160 done
+
+Survey: Mean estimation          Number of obs   =      87,742
+                                 Population size = 327,133,806
+                                 Replications    =         160
+
+--------------------------------------------------------------
+             |                SDR *
+             |       Mean   std. err.     [95% conf. interval]
+-------------+------------------------------------------------
+internetUser |   .8416141   .0020928      .8375124    .8457159
+--------------------------------------------------------------
+.         local netProp = r(table)[&quot;b&quot;, &quot;internetUser&quot;] // Saves point estimate for easy display in the text below.
+.         svy, double: total internetUser, cformat(%9.0f)
+(running total on estimation sample)
+
+SDR replications (160): .........10.........20.........30.........40.........50.........60.........70.........80.........90.........100.........110.........120.........130.........140.........150.........160 done
+
+Survey: Total estimation         Number of obs   =      87,742
+                                 Population size = 327,133,806
+                                 Replications    =         160
+
+--------------------------------------------------------------
+             |                SDR *
+             |      Total   std. err.     [95% conf. interval]
+-------------+------------------------------------------------
+internetUser |  275320427     682699     273982362   276658493
+--------------------------------------------------------------
+.         local netTotal = r(table)[&quot;b&quot;, &quot;internetUser&quot;]
+. }
+
+</code></pre>
+<p>The data show that <strong>84 percent</strong> of Americans ages 3 and older used the Internet in 2025, which corresponds to approximately <strong>275 million people</strong>. Note that the coding of internetUser was conditional on each observation belonging to a person who is at least three years old (as recorded in variable <code>prtage</code>) and is not currently an active duty member of the military (represented by a <code>prpertyp</code> value of 3). The Census Bureau only gathers computer and Internet use data for civilians who are at least 3 years old.</p>
+<p>An important feature of Stata&rsquo;s <code>svy</code> suite of commands is the ability to specify survey design information for the dataset being analyzed, including the appropriate weighting and variance estimation details. You can use the <code>svyset</code> command to specify survey design information for a particular data frame, including to make use of replicate weights for variance estimation, as is the case for the NTIA Internet Use Survey and its parent data collection, the Current Population Survey (see <a href="https://github.com/NTIADC/ntia-internet-use-survey/tree/main/tech-docs#accurately-estimating-variance">documentation</a> for more details). Because we are performing person-level analysis, we create a subset of the full dataset that includes observations for age 3+ civilians, and then use <code>svyset</code> to specify the standard weighting variable used for estimating persons (<code>pwsswgt</code>) and the corresponding set of replicate weights (<code>pewgt1</code> through <code>pewgt160</code>).</p>
+<p>One the survey design has been specified, we can use estimation commands with the <code>svy:</code> prefix (in this case also including the <code>double</code> option to ensure double-precision calculations) without needing to re-specify all the details each time.</p>
+<h2><a href="#internet-use-over-time" id="internet-use-over-time">Internet Use Over Time</a></h2>
+<p>The NTIA Internet Use Survey has been fielded 18 times over the past three decades, so a particular strength of this data collection is in its lengthy time series. While data users may well find themselves needing to repeat calculations across multiple datasets, NTIA also makes available a <a href="https://ntia.gov/sites/default/files/data_central_downloads/datasets/ntia-analyze-table.csv">CSV file</a> containing thousands of estimates for dozens of metrics that NTIA has tracked over time, including for different populations of interest and broken out by state and various demographics. This file is known as the <a href="https://ntia.gov/sites/default/files/data_central_downloads/datasets/ntia-analyze-table.csv">Analyze Table</a> and can be found on the <a href="https://ntia.gov/page/download-ntia-internet-use-survey-datasets">dataset downlod page</a>. The main purpose of the Analyze Table is to provide all the estimates used by <a href="https://www.ntia.gov/data/explorer">NTIA&rsquo;s Data Explorer tool</a>, but it can also serve as a useful shortcut if you&rsquo;re interested in estimates that NTIA has already calculated.</p>
+<p>For example, we can use the Analyze Table to quickly see how Internet use has grown since the late 1990s:</p>
+<pre><code>. frame create tableNetUser
+
+. frame tableNetUser {
+.         // The Analyze Table contains estimates for many variables, often for multiple universes.
+.         // We just want national estimates for internetUser among all age 3+ persons.
+.         use ntia-analyze-table if variable == &quot;internetUser&quot; &amp; universe == &quot;isPerson&quot;
+.         keep dataset usProp usPropSE
+.         list *, clean noobs
+
+     dataset     usProp   usPropSE  
+    Dec 1998   0.328085   0.002142  
+    Aug 2000   0.441180   0.002311  
+    Sep 2001   0.535711   0.002181  
+    Oct 2003   0.587078   0.002182  
+    Oct 2007   0.623618   0.002215  
+    Oct 2009   0.683921   0.002111  
+    Oct 2010   0.716799   0.001993  
+    Jul 2011   0.697294   0.002199  
+    Oct 2012   0.747027   0.002087  
+    Jul 2013   0.714226   0.002428  
+    Jul 2015   0.745542   0.002302  
+    Nov 2017   0.777332   0.002395  
+    Nov 2019   0.793582   0.002262  
+    Nov 2021   0.804810   0.002371  
+    Nov 2023   0.832607   0.002208  
+    Nov 2025   0.841614   0.002093  
+.         generate upperCI = usProp + (usPropSE * 1.96)
+.         generate lowerCI = usProp - (usPropSE * 1.96)
+.         twoway rarea upperCI lowerCI dataset, color(pink) || line usProp dataset, color(blue) title(&quot;Internet Use in the US, Percent of Age 3+ Persons, 1998–2025&quot;) legend(off) ylabel(.2 &quot;20%&quot; .4 &quot;40%&quot; .6 &quot;60%&quot; .8 &quot;80%&quot;)
+&gt;  xtitle(&quot;&quot;) xlabel(,format(%tdCCYY))
+. }
+
+</code></pre>
+<p><img src="stata-fig1.svg" ></p>
+<p>There are hundreds of rows and columns in the Analyze Table, so we narrowed the data frame to just the relevant subset: rows where the variable name is &ldquo;internetUser&rdquo; and the universe of interest is &ldquo;isPerson&rdquo; (which indicates the estimate is for all age 3+ civilian persons), and only the columns named <code>dataset</code> (the month and year of the survey), <code>usProp</code> (the estimated proportion for the entire United States), and <code>usPropSE</code> (the standard error of that estimate). We then calculated the upper and lower bounds of the 95% confidence interval, and plotted the estimates on a chart with pink shading showing the confidence interval. Internet use grew from <strong>33 percent</strong> of Americans in 1998 to <strong>84 percent</strong> in 2025. Note that, thanks to the NTIA Internet Use Survey&rsquo;s large sample size, margins of error are quite small at the national level. For example, at the 95% confidence level, we expect Internet use in 2025 to be within +/-0.4 percentage points of the survey estimate. Variance does increase when looking at subsets of the total population, such as individual states or demographic groups, so we always advise watching the error terms.</p>
+<h2><a href="#fixed-and-mobile-internet-services" id="fixed-and-mobile-internet-services">Fixed and Mobile Internet Services</a></h2>
+<p>Clicking around the <a href="https://www.ntia.gov/data/explorer">Data Explorer</a> tool shows just how extensive the Analyze Table is, but even that only scratches the surface of what&rsquo;s possible using the full NTIA Internet Use Survey datasets. For example, we gather data on what types of Internet access services are used in households, including mobile data plans, wired technologies like cable, fiber, and DSL, satellite Internet services, and (as of 2025) fixed wireless services. One of many potentially interesting uses of these data is to look at what proportion of Americans live in households that have both mobile and fixed Internet services, broken out by income. To observe this over time, we add datasets going back to 2017, code new variables in each dataset indicating presence of both fixed and mobile services in the household and consolidating the income ranges specified in <code>hefaminc</code>, and then calculate the estimates in each dataset and record them in a data frame of results:</p>
+<pre><code>. frame create ispStatusIncome dataset incU25 incU25LowerCI incU25UpperCI inc2549 inc2549LowerCI inc2549UpperCI inc5074 inc5074LowerCI inc5074UpperCI inc7599 inc7599LowerCI inc7599UpperCI inc100 inc100LowerCI inc100UpperC
+&gt; I // we will post results from each dataset here
+
+. foreach d in nov17 nov19 nov21 nov23 { // nov25 is already loaded so we don't need to create a data frame for it
+  2.         frame create `d'
+  3.         frame `d': use `d'-cps
+  4. }
+(November 2017 CPS w/ Computer and Internet Use Supplement)
+(November 2019 CPS w/ Computer and Internet Use Supplement)
+(November 2021 CPS w/ Computer and Internet Use Supplement)
+(November 2023 CPS w/ Computer and Internet Use Supplement)
+
+. frame drop nov25Per // will be recreating nov25Per frame after adding more variables
+
+. foreach d in nov17 nov19 nov21 nov23 nov25 {
+  2.         // Iterate over each dataset to:
+.         //    1) create income and ISP status variables,
+.         //    2) calculate the proportion of persons in households with both fixed and mobile Internet services by income, and
+.         //    3) post the results in a frame called ispStatusIncome.
+.         frame `d' {
+  3.                 // income recode is the same across 2017-2025 datasets, and ISP Status only changes in 2023 (removed dial-up option) and 2025 (added fixed wireless)
+.                 recode hefaminc (-1 = .) (1/7 = 0 &quot;&lt; $25K&quot;) (8/11 = 1 &quot;$25K-49,999&quot;) (12/13 = 2 &quot;$50K-74,999&quot;) (14 = 3 &quot;$75K-99,999&quot;) (15/16 = 4 &quot;$100K +&quot;), gen(income)
+  4.                 if (hryear4[1] &gt;= 2017 &amp; hryear4[1] &lt;= 2021) {
+  5.                         generate fixedAndMobile = (hemobdat == 1 &amp; (hehomte1 == 1 | hehomte2 == 1 | hehomte4 == 1)) if prtage &gt;= 3 &amp; prpertyp != 3
+  6.                 }
+  7.                 else if (hryear4[1] == 2023) {
+  8.                         generate fixedAndMobile = (hemobdat == 1 &amp; (hehomte1 == 1 | hehomte2 == 1 | hehomte3 == 1)) if prtage &gt;= 3 &amp; prpertyp != 3
+  9.                 }
+ 10.                 else if (hryear4[1] == 2025) {
+ 11.                         generate fixedAndMobile = (hemobdat == 1 &amp; (hehomte1 == 1 | hehomte2 == 1 | hehomte3 == 1 | hehomte4 == 1)) if prtage &gt;= 3 &amp; prpertyp != 3
+ 12.                 }
+ 13.                 frame put if prtage &gt;= 3 &amp; prpertyp != 3, into(`d'Per)
+ 14.         }
+ 15.         frame `d'Per {
+ 16.                 svyset [iw=pwsswgt], sdrweight(pewgt1-pewgt160) vce(sdr) mse
+ 17.                 svy, double: mean fixedAndMobile, over(income)
+ 18.                 frame post ispStatusIncome (mdy(hrmonth[1], 1, hryear4[1])) (r(table)[&quot;b&quot;, 1]) (r(table)[&quot;ll&quot;, 1]) (r(table)[&quot;ul&quot;, 1]) (r(table)[&quot;b&quot;, 2]) (r(table)[&quot;ll&quot;, 2]) (r(table)[&quot;ul&quot;, 2]) (r(table)[&quot;b&quot;, 3]) (r(
+&gt; table)[&quot;ll&quot;, 3]) (r(table)[&quot;ul&quot;, 3]) (r(table)[&quot;b&quot;, 4]) (r(table)[&quot;ll&quot;, 4]) (r(table)[&quot;ul&quot;, 4]) (r(table)[&quot;b&quot;, 5]) (r(table)[&quot;ll&quot;, 5]) (r(table)[&quot;ul&quot;, 5])
+ 19.         }
+ 20. }
+(147,801 differences between hefaminc and income)
+(24,306 missing values generated)
+
+Importance weights: pwsswgt
+               VCE: sdr
+               MSE: on
+       SDR weights: pewgt1 .. pewgt160
+        Subpop. df: off
+       Single unit: missing
+          Strata 1: &lt;one&gt;
+   Sampling unit 1: &lt;observations&gt;
+             FPC 1: &lt;zero&gt;
+(running mean on estimation sample)
+
+SDR replications (160): .........10.........20.........30.........40.........50.........60.........70.........80.........90.........100.........110.........120.........130.........140.........150.........160 done
+
+Survey: Mean estimation                     Number of obs   =     123,495
+                                            Population size = 309,095,638
+                                            Replications    =         160
+
+-------------------------------------------------------------------------
+                        |                SDR *
+                        |       Mean   std. err.     [95% conf. interval]
+------------------------+------------------------------------------------
+c.fixedAndMobile@income |
+                &lt; $25K  |    .411925   .0062993      .3995785    .4242715
+           $25K-49,999  |   .5587678   .0054941      .5479996     .569536
+           $50K-74,999  |    .698394   .0063604      .6859278    .7108601
+           $75K-99,999  |   .7672429    .007013      .7534977    .7809881
+               $100K +  |   .8038371   .0047061      .7946133    .8130609
+-------------------------------------------------------------------------
+(138,850 differences between hefaminc and income)
+(24,625 missing values generated)
+
+Importance weights: pwsswgt
+               VCE: sdr
+               MSE: on
+       SDR weights: pewgt1 .. pewgt160
+        Subpop. df: off
+       Single unit: missing
+          Strata 1: &lt;one&gt;
+   Sampling unit 1: &lt;observations&gt;
+             FPC 1: &lt;zero&gt;
+(running mean on estimation sample)
+
+SDR replications (160): .........10.........20.........30.........40.........50.........60.........70.........80.........90.........100.........110.........120.........130.........140.........150.........160 done
+
+Survey: Mean estimation                     Number of obs   =     114,225
+                                            Population size = 313,170,635
+                                            Replications    =         160
+
+-------------------------------------------------------------------------
+                        |                SDR *
+                        |       Mean   std. err.     [95% conf. interval]
+------------------------+------------------------------------------------
+c.fixedAndMobile@income |
+                &lt; $25K  |   .4393384   .0073455      .4249414    .4537353
+           $25K-49,999  |   .5720502   .0060751      .5601432    .5839572
+           $50K-74,999  |   .7163427   .0057737      .7050264    .7276589
+           $75K-99,999  |   .7527223   .0069288      .7391421    .7663026
+               $100K +  |    .807629   .0046922      .7984324    .8168256
+-------------------------------------------------------------------------
+(127,375 differences between hefaminc and income)
+(28,247 missing values generated)
+
+Importance weights: pwsswgt
+               VCE: sdr
+               MSE: on
+       SDR weights: pewgt1 .. pewgt160
+        Subpop. df: off
+       Single unit: missing
+          Strata 1: &lt;one&gt;
+   Sampling unit 1: &lt;observations&gt;
+             FPC 1: &lt;zero&gt;
+(running mean on estimation sample)
+
+SDR replications (160): .........10.........20.........30.........40.........50.........60.........70.........80.........90.........100.........110.........120.........130.........140.........150.........160 done
+
+Survey: Mean estimation                     Number of obs   =      99,128
+                                            Population size = 314,661,100
+                                            Replications    =         160
+
+-------------------------------------------------------------------------
+                        |                SDR *
+                        |       Mean   std. err.     [95% conf. interval]
+------------------------+------------------------------------------------
+c.fixedAndMobile@income |
+                &lt; $25K  |   .5044252   .0070677      .4905727    .5182777
+           $25K-49,999  |   .6187466   .0063974      .6062079    .6312852
+           $50K-74,999  |   .7078004   .0071547      .6937775    .7218232
+           $75K-99,999  |   .7492725   .0078118      .7339616    .7645834
+               $100K +  |   .8015883   .0048624      .7920581    .8111185
+-------------------------------------------------------------------------
+(126,917 differences between hefaminc and income)
+(30,385 missing values generated)
+
+Importance weights: pwsswgt
+               VCE: sdr
+               MSE: on
+       SDR weights: pewgt1 .. pewgt160
+        Subpop. df: off
+       Single unit: missing
+          Strata 1: &lt;one&gt;
+   Sampling unit 1: &lt;observations&gt;
+             FPC 1: &lt;zero&gt;
+(running mean on estimation sample)
+
+SDR replications (160): .........10.........20.........30.........40.........50.........60.........70.........80.........90.........100.........110.........120.........130.........140.........150.........160 done
+
+Survey: Mean estimation                     Number of obs   =      96,532
+                                            Population size = 320,038,576
+                                            Replications    =         160
+
+-------------------------------------------------------------------------
+                        |                SDR *
+                        |       Mean   std. err.     [95% conf. interval]
+------------------------+------------------------------------------------
+c.fixedAndMobile@income |
+                &lt; $25K  |   .5437796   .0085866      .5269502    .5606089
+           $25K-49,999  |   .6365259     .00664      .6235117      .64954
+           $50K-74,999  |   .7334132    .007197      .7193073    .7475191
+           $75K-99,999  |    .742289   .0082059      .7262057    .7583722
+               $100K +  |    .803394   .0041753      .7952106    .8115774
+-------------------------------------------------------------------------
+(121,723 differences between hefaminc and income)
+(33,981 missing values generated)
+
+Importance weights: pwsswgt
+               VCE: sdr
+               MSE: on
+       SDR weights: pewgt1 .. pewgt160
+        Subpop. df: off
+       Single unit: missing
+          Strata 1: &lt;one&gt;
+   Sampling unit 1: &lt;observations&gt;
+             FPC 1: &lt;zero&gt;
+(running mean on estimation sample)
+
+SDR replications (160): .........10.........20.........30.........40.........50.........60.........70.........80.........90.........100.........110.........120.........130.........140.........150.........160 done
+
+Survey: Mean estimation                     Number of obs   =      87,742
+                                            Population size = 327,133,806
+                                            Replications    =         160
+
+-------------------------------------------------------------------------
+                        |                SDR *
+                        |       Mean   std. err.     [95% conf. interval]
+------------------------+------------------------------------------------
+c.fixedAndMobile@income |
+                &lt; $25K  |   .5692333    .010071      .5494946    .5889721
+           $25K-49,999  |   .6683446   .0073017      .6540336    .6826556
+           $50K-74,999  |   .7481232   .0074323      .7335561    .7626902
+           $75K-99,999  |   .7566035   .0074919      .7419197    .7712872
+               $100K +  |   .8163212   .0042897      .8079136    .8247288
+-------------------------------------------------------------------------
+
+. // Show the national proportions of persons in households with both fixed and mobile Internet services for 2017 and 2025.
+. frame nov25Per: svy, double: mean fixedAndMobile
+(running mean on estimation sample)
+
+SDR replications (160): .........10.........20.........30.........40.........50.........60.........70.........80.........90.........100.........110.........120.........130.........140.........150.........160 done
+
+Survey: Mean estimation            Number of obs   =      87,742
+                                   Population size = 327,133,806
+                                   Replications    =         160
+
+----------------------------------------------------------------
+               |                SDR *
+               |       Mean   std. err.     [95% conf. interval]
+---------------+------------------------------------------------
+fixedAndMobile |   .7452718   .0028778      .7396314    .7509122
+----------------------------------------------------------------
+
+. local fixedMobile25 = r(table)[&quot;b&quot;, &quot;fixedAndMobile&quot;]
+
+. frame nov17Per: svy, double: mean fixedAndMobile
+(running mean on estimation sample)
+
+SDR replications (160): .........10.........20.........30.........40.........50.........60.........70.........80.........90.........100.........110.........120.........130.........140.........150.........160 done
+
+Survey: Mean estimation            Number of obs   =     123,495
+                                   Population size = 309,095,638
+                                   Replications    =         160
+
+----------------------------------------------------------------
+               |                SDR *
+               |       Mean   std. err.     [95% conf. interval]
+---------------+------------------------------------------------
+fixedAndMobile |   .6501552   .0030997      .6440799    .6562305
+----------------------------------------------------------------
+
+. local fixedMobile17 = r(table)[&quot;b&quot;, &quot;fixedAndMobile&quot;]
+
+. // Prepare the graph of fixed + mobile by income over time.
+. frame ispStatusIncome {
+.         local groups U25 2549 5074 7599 100
+.         local colors navy maroon forest_green dkorange teal
+.         local areas
+.         local lines
+.         local i = 0
+.         foreach g of local groups {
+  2.                 local ++i
+  3.                 local c : word `i' of `colors'
+  4.                 local areas `areas' (rarea inc`g'UpperCI inc`g'LowerCI dataset, color(`c'%20) lwidth(none))
+  5.                 local lines `lines' (line inc`g' dataset, lcolor(`c'))
+  6.         }
+.         twoway `areas' `lines', ///
+&gt;                 title(&quot;Fixed + Mobile Internet in Household by Family Income&quot; &quot;Percent of Age 3+ Persons, 2017–2025&quot;) ///
+&gt;                 xtitle(&quot;&quot;) ///
+&gt;                 xlabel(`=td(1jan2017)' `=td(1jan2020)' `=td(1jan2023)' `=td(1jan2026)', format(%tdCCYY)) ///
+&gt;                 ylabel(.4 &quot;40%&quot; .5 &quot;50%&quot; .6 &quot;60%&quot; .7 &quot;70%&quot; .8 &quot;80%&quot;) ///
+&gt;                 legend(order(6 &quot;&lt;$25K&quot; 7 &quot;$25K-49,999&quot; 8 &quot;$50K-74,999&quot; 9 &quot;$75K-99,999&quot; 10 &quot;$100K+&quot;) ///
+&gt;                         cols(2) region(fcolor(none) lstyle(none)) ring(0) bplacement(seast))
+. }
+
+</code></pre>
+<p><img src="stata-fig2.svg" ></p>
+<p>Overall, <strong>75 percent</strong> of the population lived in a household with both fixed and mobile Internet services in 2025&ndash;a <strong>10 percentage point</strong> increase since 2017. Throughout this period, those in higher-income households were more likely to have more types of services, though the gap has been narrowing.</p>
+<p>We will continue posting more sample code on <a href="https://github.com/NTIADC/ntia-internet-use-survey">the NTIA Internet Use Survey&rsquo;s GitHub repository</a>, including future walk-throughs focused on household-level data, as well as the online activities questions (which are individual-level but only went to a randomly-selected Internet user in each household, necessitating the use of special weights). In the meantime, please don&rsquo;t hesitate to email <a href="mailto:data@ntia.gov">data@ntia.gov</a> with any questions.</p>
