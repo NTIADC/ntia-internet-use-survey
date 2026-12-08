@@ -10,7 +10,7 @@ As detailed in the [**tech-docs**](https://github.com/NTIADC/ntia-internet-use-s
 
 | Title | Stata Version | R Version | Date Posted |
 |-------|---------------|-----------|-------------|
-| [2025 NTIA Internet Use Survey: Getting Started](2025-getting-started/) | [HTML](2025-getting-started/2025-getting-started-stata.html) \| [Markdown](2025-getting-started/2025-getting-started-stata.md) | [HTML](2025-getting-started/2025-getting-started-r.html) \| [Markdown](2025-getting-started/2025-getting-started-r.Rmd) | 12/08/2026 | 
+| [2025 NTIA Internet Use Survey: Getting Started](2025-getting-started/) | [HTML](https://htmlpreview.github.io/?https://github.com/NTIADC/ntia-internet-use-survey/blob/main/sample-code/2025-getting-started/2025-getting-started-stata.html) \| [Markdown](2025-getting-started/2025-getting-started-stata.md) | [HTML](https://htmlpreview.github.io/?https://github.com/NTIADC/ntia-internet-use-survey/blob/main/sample-code/2025-getting-started/2025-getting-started-r.html) \| [Markdown](2025-getting-started/2025-getting-started-r.Rmd) | 12/08/2026 | 
 
 ## Blog Post Code
 
