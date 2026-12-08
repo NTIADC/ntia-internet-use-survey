@@ -8,4 +8,4 @@ The guide is available for users of both Stata and R. In addition to publishing 
 
 | Title | Stata Version | R Version | Date Posted |
 |-------|---------------|-----------|-------------|
-| 2025 NTIA Internet Use Survey: Getting Started | [HTML](2025-getting-started-stata.html) \| [Markdown](2025-getting-started-stata.md) | [HTML](2025-getting-started-r.html) \| [Markdown](2025-getting-started-r.Rmd) | 12/08/2026 | 
+| 2025 NTIA Internet Use Survey: Getting Started | [HTML](https://htmlpreview.github.io/?https://github.com/NTIADC/ntia-internet-use-survey/blob/main/sample-code/2025-getting-started/2025-getting-started-stata.html) \| [Markdown](2025-getting-started-stata.md) | [HTML](https://htmlpreview.github.io/?https://github.com/NTIADC/ntia-internet-use-survey/blob/main/sample-code/2025-getting-started/2025-getting-started-r.html) \| [Markdown](2025-getting-started-r.Rmd) | 12/08/2026 | 
