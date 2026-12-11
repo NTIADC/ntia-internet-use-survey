@@ -13,6 +13,9 @@ nov21.hh.offline <- svrepdesign(weights = ~hwhhwgt, repweights = "hhwgt[1-9]", t
 nov21.hh.offline <- update(nov21.hh.offline, 
 													 mainReason = cut(heprinoh, breaks = c(-Inf, 1, 3, +Inf), labels = c("No Need/Interest", "Too Expensive", "Other")),
 													 wtp = heloprce)
+													 # NOTE: In 2023 and later, the variable `heloprce` was renamed to `hrloprce`
+													 # to reflect the implementation of additional disclosure avoidance measures.
+													 # Additionally, the order of answer choices for `heprinoh` changed in 2025.
 
 # Interview status (hrintsta) always == 1 in this subset of the data, so this produces the total number of offline households
 cat("Total households not using the Internet from home, 2021\n")
